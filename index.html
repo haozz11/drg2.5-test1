@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SYM DRG 2.5 夢想清單</title>
+    
+    <style>
+        /* CSS：賦予網頁 DRG 的銳利戰鬥感 */
+        body {
+            /* 背景：用比消光黑更深的「柏油路色」 */
+            background-color: #050505; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: "Microsoft JhengHei", sans-serif;
+        }
+
+        .card {
+            /* 模擬 DRG 消光車殼質感 */
+            background-color: #121212; 
+            padding: 40px;
+            /* 圓角稍微調小，營造更銳利的線條感 */
+            border-radius: 15px;      
+            text-align: center;
+            width: 320px;
+            /* 讓卡片邊緣帶點龍鱗般的層次感 */
+            border: 2px solid #222;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8);
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* 裝飾線：模擬 DRG 銳利的 LED 燈眉效果 */
+        .card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #38bdf8, #818cf8);
+        }
+
+        .card:hover {
+            transform: scale(1.03); /* 輕微放大 */
+            border-color: #38bdf8;
+        }
+
+        /* 儀表板：模擬 DRG 的全彩數位儀表 */
+        .dashboard {
+            width: 180px;
+            height: 120px;
+            margin: 0 auto 25px;
+            border: 2px solid #333;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: inset 0 0 15px rgba(56, 189, 248, 0.2);
+            transition: 0.5s;
+        }
+
+        .card:hover .dashboard {
+            border-color: #38bdf8;
+            box-shadow: 0 0 25px rgba(56, 189, 248, 0.4);
+        }
+
+        .dashboard img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(20%);
+        }
+
+        h1 {
+            color: #ffffff;
+            font-size: 28px;
+            margin: 0;
+            letter-spacing: 5px;
+            text-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
+        }
+
+        p {
+            color: #888;
+            font-size: 14px;
+            line-height: 1.8;
+            margin: 20px 0;
+        }
+
+        /* 啟動按鈕 */
+        .btn {
+            display: inline-block;
+            text-decoration: none;
+            color: #38bdf8;
+            border: 1px solid #38bdf8;
+            padding: 10px 45px;
+            border-radius: 4px;
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: 0.3s;
+            background: transparent;
+            cursor: pointer; /* 讓滑鼠移上去變手指圖示 */
+        }
+
+        .btn:hover {
+            background-color: #38bdf8;
+            color: #000;
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.6);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>DRG 2.5</h1>
+
+        <div class="dashboard">
+            <!-- 已經幫你設定好圖片名稱為 drg2.5.jpeg -->
+            <img src="drg2.5.jpeg" alt="DRG">
+        </div>
+
+        <p>
+            DRG 2.5 | 龍馭四海 ‧ 再度進化
+
+SYM DRG BT 2.5 白牌158的極致性能
+            
+        </p>
+
+        <!-- 發動按鈕 -->
+        <a href="#" class="btn" id="startBtn">引擎發動!</a>
+    </div>
+
+    <!-- 1. 隱形的音響：記得把音效檔改名成 start.mp3 放在旁邊 -->
+    <audio id="start-sound" src="start.mp3"></audio>
+
+    <!-- 2. JavaScript 指令區 -->
+    <script>
+        const btn = document.getElementById('startBtn');
+        const sound = document.getElementById('start-sound');
+
+        btn.addEventListener('click', function(e) {
+            e.preventDefault(); // 防止網頁跳轉
+            
+            // 每次按都從頭播放
+            sound.currentTime = 0; 
+            
+            // 執行播放
+            sound.play().catch(function(error) {
+                console.log("音效播放失敗，請確認檔案是否存在：" + error);
+            });
+            
+            console.log("Ignition!");
+        });
+    </script>
+
+</body>
+</html>
